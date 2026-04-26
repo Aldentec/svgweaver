@@ -1,0 +1,23 @@
+:root {
+  /* Brand */
+  --color-primary:   #6366f1;
+  --color-secondary: #8b5cf6;
+  --color-accent:    #ec4899;
+
+  /* Neutral */
+  --color-neutral-100: #f5f5f5;
+  --color-neutral-200: #e5e5e5;
+  --color-neutral-700: #404040;
+  --color-neutral-900: #171717;
+
+  /* Semantic */
+  --color-success: #22c55e;
+  --color-warning: #f59e0b;
+  --color-error:   #ef4444;
+
+  /* Radius */
+  --radius-sm:   4px;
+  --radius-md:   8px;
+  --radius-lg:   16px;
+  --radius-full: 9999px;
+}

@@ -1,0 +1,4 @@
+# Ignore everything except design files for this example
+node_modules/
+dist/
+.next/

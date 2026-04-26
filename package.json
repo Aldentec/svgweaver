@@ -1,0 +1,54 @@
+{
+  "name": "svgweaver",
+  "version": "0.1.0",
+  "description": "Local CLI tool for generating SVGs from project context using Ollama",
+  "keywords": [
+    "svg",
+    "ollama",
+    "cli",
+    "design",
+    "generative",
+    "local-ai"
+  ],
+  "homepage": "https://github.com/yourusername/svgweaver#readme",
+  "bugs": {
+    "url": "https://github.com/yourusername/svgweaver/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/yourusername/svgweaver.git"
+  },
+  "license": "MIT",
+  "author": "svgweaver contributors",
+  "type": "module",
+  "main": "dist/index.js",
+  "bin": {
+    "svgweave": "dist/cli.js"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE",
+    "CHANGELOG.md"
+  ],
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsc --watch",
+    "start": "node dist/cli.js",
+    "lint": "eslint src --ext .ts",
+    "format": "prettier --write \"src/**/*.ts\"",
+    "typecheck": "tsc --noEmit",
+    "prepublishOnly": "npm run build"
+  },
+  "dependencies": {
+    "commander": "^12.1.0",
+    "ignore": "^5.3.2"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "typescript": "^5.5.0"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
