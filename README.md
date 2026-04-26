@@ -5,9 +5,9 @@
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen)](https://github.com/yourusername/svgweaver/blob/main/.github/CONTRIBUTING.md)
 [![Powered by Ollama](https://img.shields.io/badge/powered%20by-Ollama-black)](https://ollama.com)
 
-**Generate on-brand SVGs from your project context — entirely on your machine. No API keys. No cloud. No data leaves your desk.**
+**Generate on-brand SVGs from your project context - entirely on your machine. No API keys. No cloud. No data leaves your desk.**
 
-svgweaver reads your CSS variables, design tokens, Tailwind config, and other design files, then uses a local Ollama model to generate SVGs that match your project's visual language. Two specialized generation modes — **icon** for centered, bold icons, and **creative** for layered scenes and illustrations — ensure high-quality output for any design task.
+svgweaver reads your CSS variables, design tokens, Tailwind config, and other design files, then uses a local Ollama model to generate SVGs that match your project's visual language. Two specialized generation modes - **icon** for centered, bold icons, and **creative** for layered scenes and illustrations - ensure high-quality output for any design task.
 
 ---
 
@@ -34,7 +34,7 @@ svgweave "mountain lake reflection" --mode creative --model qwen2.5:7b
 2. **Bundles** those files into a prompt as context
 3. **Calls** your local Ollama model with a mode-optimized system prompt
 4. **Validates** the output (checks for unclosed tags, missing viewBox, forbidden elements)
-5. **Auto-corrects** on failure — feeds errors back to the model for self-correction
+5. **Auto-corrects** on failure - feeds errors back to the model for self-correction
 6. **Writes** the generated SVG to `.svgweaver/output/` with a slugified filename
 
 Everything runs locally. See [docs/how-it-works.md](docs/how-it-works.md) for a detailed breakdown.
@@ -126,7 +126,7 @@ svgweave "a logo" --dry-run
 |------|----------|-------------|--------|--------|-------------|
 | `icon` | Icons, logos, symbols, glyphs | 8-16 bold strokes or solid fills | 1-2 max | Centered at (100,100), within 140×140 box | Clamped ≤ 0.2 |
 | `creative` | Scenes, illustrations, landscapes | Variable (1-4) | 4-8 | Full viewBox, layered back-to-front | As specified |
-| `auto` (default) | — | Detects from prompt keywords | — | — | — |
+| `auto` (default) | - | Detects from prompt keywords | - | - | - |
 
 **Auto-detection keywords** that trigger `icon` mode:
 `icon`, `logo`, `symbol`, `glyph`, `badge`, `arrow`, `check`, `close`, `gear`, `heart`, `star`, `bell`, `mail`, `phone`, `download`, `upload`, `share`, `bookmark`, `flag`, `play`, `pause`, `stop`, `menu`, `filter`, `search`, `settings`, `user`, `home`, `save`, `print`, `zoom`, `refresh`, `edit`, `copy`, `paste`, `cut`, `trash`, `lock`, `unlock`, `eye`, `plus`, `minus`
@@ -144,9 +144,9 @@ Anything not matching these keywords defaults to `creative` mode.
 | `--top-p <n>` | `0.9` | Top-p sampling (0.0-1.0). Lower = more focused |
 | `--retry <n>` | `2` | Number of self-correction retries on validation failure |
 | `--max-tokens <n>` | `4000` | Max characters of project context |
-| `--dry-run` | — | Print prompt without calling Ollama |
-| `-v, --version` | — | Print version |
-| `-h, --help` | — | Show help |
+| `--dry-run` | - | Print prompt without calling Ollama |
+| `-v, --version` | - | Print version |
+| `-h, --help` | - | Show help |
 
 ---
 
@@ -170,7 +170,7 @@ svgweaver works with any Ollama model, but **coding-specific models produce the 
 - They're less likely to hallucinate or add text outside the output format
 - They're trained on millions of code samples including XML/HTML/JSON patterns
 
-> **Note:** Earlier versions of svgweaver had a bug where `stream: false` mode caused the process to hang silently for up to 120 seconds. This has been fixed — all models now use streaming output with live progress feedback.
+> **Note:** Earlier versions of svgweaver had a bug where `stream: false` mode caused the process to hang silently for up to 120 seconds. This has been fixed - all models now use streaming output with live progress feedback.
 
 ---
 
@@ -216,13 +216,13 @@ See [docs/troubleshooting.md](docs/troubleshooting.md) for common issues and fix
 
 ### Common issues
 
-**SVG shows a checkerboard pattern** — The model generated an `<image>` tag referencing a file that doesn't exist. svgweaver now strips `<image>` tags and explicitly forbids them in the system prompt. If this still happens, add the referenced filename to your `.svgweaverignore`.
+**SVG shows a checkerboard pattern** - The model generated an `<image>` tag referencing a file that doesn't exist. svgweaver now strips `<image>` tags and explicitly forbids them in the system prompt. If this still happens, add the referenced filename to your `.svgweaverignore`.
 
-**Icon looks wrong or scene is miscomposed** — Try forcing the mode explicitly: `--mode icon` or `--mode creative`. If the result is still poor, increase retries: `--retry 4` for more self-correction attempts.
+**Icon looks wrong or scene is miscomposed** - Try forcing the mode explicitly: `--mode icon` or `--mode creative`. If the result is still poor, increase retries: `--retry 4` for more self-correction attempts.
 
-**Output has text labels like "Sunset" or "Mountain"** — This should not happen with the current prompt, but if it does, run with `--mode creative` and ensure you're using a recent version.
+**Output has text labels like "Sunset" or "Mountain"** - This should not happen with the current prompt, but if it does, run with `--mode creative` and ensure you're using a recent version.
 
-**Model generates curved paths that render incorrectly** — svgweaver's validation now flags path commands with curves (C/S/Q/T/A). The self-correction loop will retry with straight-line-only paths.
+**Model generates curved paths that render incorrectly** - svgweaver's validation now flags path commands with curves (C/S/Q/T/A). The self-correction loop will retry with straight-line-only paths.
 
 ---
 
@@ -230,8 +230,8 @@ See [docs/troubleshooting.md](docs/troubleshooting.md) for common issues and fix
 
 The [`examples/`](examples/) directory contains sample projects:
 
-- [**tailwind-project**](examples/tailwind-project/) — Tailwind CSS config and CSS custom properties
-- [**design-tokens**](examples/design-tokens/) — W3C-format design token JSON
+   - [**tailwind-project**](examples/tailwind-project/) - Tailwind CSS config and CSS custom properties
+   - [**design-tokens**](examples/design-tokens/) - W3C-format design token JSON
 
 ```bash
 cd examples/tailwind-project
@@ -244,12 +244,12 @@ svgweave "a logo mark using my brand blue"
 
 These are ideas we're excited about. Contributions welcome!
 
-- **Watch mode** — `svgweave --watch` to regenerate on file change
-- **Config file** — `svgweaver.config.js` for persistent defaults (output path, model, token limit, mode)
-- **Interactive mode** — iterative prompt refinement in the terminal
-- **SVG optimization** — post-generation pass with `svgo` to clean up output
-- **Multi-output** — generate multiple variations in one run
-- **Custom system prompt** — `--system-prompt <file>` to override the built-in prompt
+   - **Watch mode** - `svgweave --watch` to regenerate on file change
+   - **Config file** - `svgweaver.config.js` for persistent defaults (output path, model, token limit, mode)
+   - **Interactive mode** - iterative prompt refinement in the terminal
+   - **SVG optimization** - post-generation pass with `svgo` to clean up output
+   - **Multi-output** - generate multiple variations in one run
+   - **Custom system prompt** - `--system-prompt <file>` to override the built-in prompt
 
 ---
 
@@ -269,4 +269,4 @@ node dist/cli.js "a test icon"
 
 ## License
 
-[MIT](LICENSE) — © 2026 svgweaver contributors
+[MIT](LICENSE) - © 2026 svgweaver contributors
