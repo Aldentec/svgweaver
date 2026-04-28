@@ -1,5 +1,22 @@
 # Configuration
 
+## svgweaver.config.js
+
+Place a `svgweaver.config.js` file in your project root (or any parent directory) to set persistent defaults. svgweaver walks up the directory tree to find it. CLI flags override config values.
+
+**Example `svgweaver.config.js`:**
+
+```js
+module.exports = {
+  output: "src/assets/svg",   // default output directory
+  model: "qwen3-coder:30b",   // Ollama model
+  maxTokens: 8000,            // max context characters
+  mode: "icon",               // icon | creative | auto
+};
+```
+
+All fields are optional — unspecified fields fall back to svgweaver's built-in defaults.
+
 ## CLI flags
 
 | Flag | Default | Description |

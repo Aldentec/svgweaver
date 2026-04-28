@@ -1,5 +1,12 @@
 export type GenerationMode = "icon" | "creative" | "auto";
 
+export interface SvgweaverConfig {
+  output?: string;
+  model?: string;
+  maxTokens?: number;
+  mode?: GenerationMode;
+}
+
 export interface CliOptions {
   output: string;
   model: string;
@@ -43,4 +50,14 @@ export interface GenerateOptions {
 export interface ProjectFile {
   path: string;
   content: string;
+}
+
+export interface InteractiveOptions {
+  projectDir: string;
+  model: string;
+  maxTokens: number;
+  temperature: number;
+  topP: number;
+  maxRetries: number;
+  mode: GenerationMode;
 }
